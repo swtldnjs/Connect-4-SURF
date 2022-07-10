@@ -157,13 +157,14 @@ class Board:
         """
         index = 0 
         
+        return 35
+        """
         for i in range(6):
             if self.state[5 * 7 + i] == EMPTY:
                 if index == 0:
                     return 5 * 7 + i
                 else:
                     index = index - 1
-        """
         index = np.random.randint(self.num_empty())
         for i in range(BOARD_SIZE):
             if self.state[i] == EMPTY:
