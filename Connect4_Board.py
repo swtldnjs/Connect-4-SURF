@@ -155,6 +155,15 @@ class Board:
         Returns a random empty spot on the board in 1D coordinates
         :return: A random empty spot on the board in 1D coordinates
         """
+        index = 0 
+        
+        for i in range(6):
+            if self.state[5 * 7 + i] == EMPTY:
+                if index == 0:
+                    return 5 * 7 + i
+                else:
+                    index = index - 1
+        """
         index = np.random.randint(self.num_empty())
         for i in range(BOARD_SIZE):
             if self.state[i] == EMPTY:
@@ -162,7 +171,7 @@ class Board:
                     return i
                 else:
                     index = index - 1
-
+"""
     def is_legal(self, pos: int) -> bool:
         """
         Tests whether a board position can be played, i.e. is currently empty
