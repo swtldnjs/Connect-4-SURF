@@ -323,10 +323,7 @@ class Board:
         """
         board_str = ""
         for i in range(BOARD_ROW):
-            board_str += self.state_to_char(i * BOARD_COL) + '|' + self.state_to_char(i * BOARD_COL + 1) \
-                         + '|' + self.state_to_char(i * BOARD_COL + 2) + '|' + self.state_to_char(i * BOARD_COL + 3)
-                         + '|' + self.state_to_char(i * BOARD_COL + 4) + '|' + self.state_to_char(i * BOARD_COL + 5)
-                         + '|' + self.state_to_char(i * BOARD_COL + 6) + "\n"
+            board_str += self.state_to_char(i * BOARD_COL) + '|' + self.state_to_char(i * BOARD_COL + 1) \ + '|' + self.state_to_char(i * BOARD_COL + 2) + '|' + self.state_to_char(i * BOARD_COL + 3) + '|' + self.state_to_char(i * BOARD_COL + 4) + '|' + self.state_to_char(i * BOARD_COL + 5) + '|' + self.state_to_char(i * BOARD_COL + 6) + "\n"
 
             if i != 5:
                 board_str += "-----\n"
@@ -339,10 +336,7 @@ class Board:
         Print an ASCII representation of the board
         """
         for i in range(BOARD_ROW):
-            board_str = self.state_to_char(i * BOARD_COL) + '|' + self.state_to_char(i * BOARD_COL + 1) \
-                         + '|' + self.state_to_char(i * BOARD_COL + 2) + '|' + self.state_to_char(i * BOARD_COL + 3) 
-                         + '|' + self.state_to_char(i * BOARD_COL + 4) + '|' + self.state_to_char(i * BOARD_COL + 5)
-                         + '|' + self.state_to_char(i * BOARD_COL + 6)
+            board_str = self.state_to_char(i * BOARD_COL) + '|' + self.state_to_char(i * BOARD_COL + 1) \ + '|' + self.state_to_char(i * BOARD_COL + 2) + '|' + self.state_to_char(i * BOARD_COL + 3) + '|' + self.state_to_char(i * BOARD_COL + 4) + '|' + self.state_to_char(i * BOARD_COL + 5) + '|' + self.state_to_char(i * BOARD_COL + 6)
 
             print(board_str)
             if i != 5:
