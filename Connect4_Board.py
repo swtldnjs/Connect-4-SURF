@@ -304,10 +304,14 @@ class Board:
         :return: A list of lists of character representing the game state.
         """
         res = []
-        for i in range(3):
-            line = [self.state_to_char(i * 3, html),
-                    self.state_to_char(i * 3 + 1, html),
-                    self.state_to_char(i * 3 + 2, html)]
+        for i in range(BOARD_ROW):
+            line = [self.state_to_char(i * BOARD_COL, html),
+                    self.state_to_char(i * BOARD_COL + 1, html),
+                    self.state_to_char(i * BOARD_COL + 2, html),
+                    self.state_to_char(i * BOARD_COL + 3, html),
+                    self.state_to_char(i * BOARD_COL + 4, html),
+                    self.state_to_char(i * BOARD_COL + 5, html),
+                    self.state_to_char(i * BOARD_COL + 6, html)]
             res.append(line)
 
         return res
@@ -318,11 +322,13 @@ class Board:
         :return: ASCII representation of the board
         """
         board_str = ""
-        for i in range(3):
-            board_str += self.state_to_char(i * 3) + '|' + self.state_to_char(i * 3 + 1) \
-                         + '|' + self.state_to_char(i * 3 + 2) + "\n"
+        for i in range(BOARD_ROW):
+            board_str += self.state_to_char(i * BOARD_COL) + '|' + self.state_to_char(i * BOARD_COL + 1) \
+                         + '|' + self.state_to_char(i * BOARD_COL + 2) + '|' + self.state_to_char(i * BOARD_COL + 3) \ 
+                         + '|' + self.state_to_char(i * BOARD_COL + 4) + '|' + self.state_to_char(i * BOARD_COL + 5) \
+                         + '|' + self.state_to_char(i * BOARD_COL + 6) + "\n"
 
-            if i != 2:
+            if i != 5:
                 board_str += "-----\n"
 
         board_str += "\n"
@@ -332,12 +338,14 @@ class Board:
         """
         Print an ASCII representation of the board
         """
-        for i in range(3):
-            board_str = self.state_to_char(i * 3) + '|' + self.state_to_char(i * 3 + 1) \
-                        + '|' + self.state_to_char(i * 3 + 2)
+        for i in range(BOARD_ROW):
+            board_str = self.state_to_char(i * BOARD_COL) + '|' + self.state_to_char(i * BOARD_COL + 1) \
+                         + '|' + self.state_to_char(i * BOARD_COL + 2) + '|' + self.state_to_char(i * BOARD_COL + 3) \ 
+                         + '|' + self.state_to_char(i * BOARD_COL + 4) + '|' + self.state_to_char(i * BOARD_COL + 5) \
+                         + '|' + self.state_to_char(i * BOARD_COL + 6)
 
             print(board_str)
-            if i != 2:
+            if i != 5:
                 print("-----")
 
         print("")
