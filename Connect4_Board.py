@@ -155,9 +155,23 @@ class Board:
         Returns a random empty spot on the board in 1D coordinates
         :return: A random empty spot on the board in 1D coordinates
         """
-        index = 0 
-        
-        return 35
+        for i in range(7):
+            while(True)
+            if self.state[5 * 7 + i] == EMPTY:
+                return 5 * 7 + i
+            elif self.state[4 * 7 + i] == EMPTY:
+                return 4 * 7 + i
+            elif self.state[3 * 7 + i] == EMPTY:
+                return 3 * 7 + i
+            elif self.state[2 * 7 + i] == EMPTY:
+                return 2 * 7 + i
+            elif self.state[1 * 7 + i] == EMPTY:
+                return 1 * 7 + i
+            elif self.state[0 * 7 + i] == EMPTY:
+                return 0 * 7 + i
+            else:
+                i += 1
+                i % 7
         """
         for i in range(6):
             if self.state[5 * 7 + i] == EMPTY:
