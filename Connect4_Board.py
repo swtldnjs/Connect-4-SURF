@@ -155,8 +155,8 @@ class Board:
         Returns a random empty spot on the board in 1D coordinates
         :return: A random empty spot on the board in 1D coordinates
         """
-        for i in range(7):
-            while(True)
+        i = np.random.randint(7)
+        while(True):
             if self.state[5 * 7 + i] == EMPTY:
                 return 5 * 7 + i
             elif self.state[4 * 7 + i] == EMPTY:
@@ -171,7 +171,8 @@ class Board:
                 return 0 * 7 + i
             else:
                 i += 1
-                i % 7
+                i %= 7
+            
         """
         for i in range(6):
             if self.state[5 * 7 + i] == EMPTY:
@@ -347,7 +348,7 @@ class Board:
         """
         board_str = ""
         for i in range(BOARD_ROW):
-            board_str += self.state_to_char(i * BOARD_COL) + '|' + self.state_to_char(i * BOARD_COL + 1) \ + '|' + self.state_to_char(i * BOARD_COL + 2) + '|' + self.state_to_char(i * BOARD_COL + 3) + '|' + self.state_to_char(i * BOARD_COL + 4) + '|' + self.state_to_char(i * BOARD_COL + 5) + '|' + self.state_to_char(i * BOARD_COL + 6) + "\n"
+            board_str += self.state_to_char(i * BOARD_COL) + '|' + self.state_to_char(i * BOARD_COL + 1) + '|' + self.state_to_char(i * BOARD_COL + 2) + '|' + self.state_to_char(i * BOARD_COL + 3) + '|' + self.state_to_char(i * BOARD_COL + 4) + '|' + self.state_to_char(i * BOARD_COL + 5) + '|' + self.state_to_char(i * BOARD_COL + 6) + "\n"
 
             if i != 5:
                 board_str += "-----\n"
@@ -360,7 +361,7 @@ class Board:
         Print an ASCII representation of the board
         """
         for i in range(BOARD_ROW):
-            board_str = self.state_to_char(i * BOARD_COL) + '|' + self.state_to_char(i * BOARD_COL + 1) \ + '|' + self.state_to_char(i * BOARD_COL + 2) + '|' + self.state_to_char(i * BOARD_COL + 3) + '|' + self.state_to_char(i * BOARD_COL + 4) + '|' + self.state_to_char(i * BOARD_COL + 5) + '|' + self.state_to_char(i * BOARD_COL + 6)
+            board_str = self.state_to_char(i * BOARD_COL) + '|' + self.state_to_char(i * BOARD_COL + 1) + '|' + self.state_to_char(i * BOARD_COL + 2) + '|' + self.state_to_char(i * BOARD_COL + 3) + '|' + self.state_to_char(i * BOARD_COL + 4) + '|' + self.state_to_char(i * BOARD_COL + 5) + '|' + self.state_to_char(i * BOARD_COL + 6)
 
             print(board_str)
             if i != 5:
