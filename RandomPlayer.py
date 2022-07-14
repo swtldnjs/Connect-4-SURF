@@ -2,8 +2,8 @@
 # Copyright 2018 Carsten Friedrich (Carsten.Friedrich@gmail.com). All rights reserved
 #
 
-from tic_tac_toe.Board import Board, GameResult
-from tic_tac_toe.Player import Player
+from connect4.Board import Board, GameResult
+from connect4.Player import Player
 
 
 class RandomPlayer(Player):
