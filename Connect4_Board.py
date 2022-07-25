@@ -78,15 +78,14 @@ class Board:
                       37:[(0, 1)],
                       38:[(0, 1)]}
 
-    def hash_value(self) -> int:
+    def hash_value(self) -> str:
         """
         Encode the current state of the game (board positions) as an integer. Will be used for caching evaluations
         :return: A collision free hash value representing the current board state
         """
-        res = 0
+        res = ""
         for i in range(BOARD_SIZE):
-            res *= 3
-            res += self.state[i]
+            res += str(self.state[i])
 
         return res
 
