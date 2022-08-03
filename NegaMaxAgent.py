@@ -97,8 +97,12 @@ class NegaMax(Player):
             self.state[position] = EMPTY
             return True
           else:
+            self.state[position] = EMPTY
             return False
 
+    def number_of_moves(self) -> int:
+        return BOARD_SIZE - num_empty()
+    
     def _negamax(self, board: Board) -> (float, int):
         """
         Evaluate the board position `board` from the Minimizing player's point of view.
