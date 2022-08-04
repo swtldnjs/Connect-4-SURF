@@ -117,13 +117,24 @@ class NegaMax(Player):
         board_hash = board.hash_value()
         if board_hash in self.cache:
             return self.cache[board_hash]
-
+        
         #
         # Init the min value as well as action. Min value is set to DRAW as this value will pass through in case
         # of a draw
         #
-        min_value = self.DRAW_VALUE
+        bestscore = self.DRAW_VALUE
         action = -1
+        
+
+        if number_of_moves() == BOARD_SIZE:
+            bestscore = self.DRAW_VALUE
+            action = -1
+        
+        for start_COL in COL:
+            if can_play() & is_winning_move():
+                bestscore = (BOARD_SIZE + 1 - number_of_moves())/2
+                action = start_COL
+                
 
         #
         # If the game has already finished we return. Otherwise we look at possible continuations
