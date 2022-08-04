@@ -144,8 +144,21 @@ class NegaMax(Player):
         
         for start_COL in COL:
             if can_play():
+                if self.state[start_COL + 7 * 5] == EMPTY:
+                    index = start_COL + 7 * 5
+                elif self.state[start_COL + 7 * 4] == EMPTY:
+                    index = start_COL + 7 * 4
+                elif self.state[start_COL + 7 * 3] == EMPTY:
+                    index = start_COL + 7 * 3
+                elif self.state[start_COL + 7 * 2] == EMPTY:
+                    index = start_COL + 7 * 2
+                elif self.state[start_COL + 7 * 1] == EMPTY:
+                    index = start_COL + 7 * 1
+                else:
+                    index = start_COL
+                    
                 b = Board(board.state)
-                b.move(start_COL, self.side)
+                b.move(index, self.side)
                 score, _ = NegaMax(b)
                 score, _ = -score, _
                 
