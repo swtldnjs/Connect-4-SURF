@@ -129,11 +129,21 @@ class NegaMax(Player):
         if number_of_moves() == BOARD_SIZE:
             bestscore = self.DRAW_VALUE
             action = -1
+            return bestscore, action
         
         for start_COL in COL:
             if can_play() & is_winning_move():
                 bestscore = (BOARD_SIZE + 1 - number_of_moves())/2
                 action = start_COL
+                return bestscore, action
+            
+        bestscore = -BOARD_SIZE
+        
+        for start_COL in COL:
+            if can_play():
+                
+                
+        
                 
 
         #
