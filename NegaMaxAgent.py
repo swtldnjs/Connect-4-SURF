@@ -146,7 +146,8 @@ class NegaMax(Player):
             if can_play():
                 b = Board(board.state)
                 b.move(start_COL, self.side)
-                score = -NegaMax(b).bestscore
+                score, _ = NegaMax(b)
+                score, _ = -score, _
                 
                 if score > bestscore:
                     bestscore = score
