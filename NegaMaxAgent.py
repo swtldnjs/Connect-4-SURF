@@ -103,6 +103,9 @@ class NegaMax(Player):
     def number_of_moves(self) -> int:
         return BOARD_SIZE - num_empty()
     
+    def switch_side(side: int) -> int
+
+    
     def _negamax(self, board: Board) -> (float, int):
         """
         Evaluate the board position `board` from the Minimizing player's point of view.
@@ -141,6 +144,14 @@ class NegaMax(Player):
         
         for start_COL in COL:
             if can_play():
+                b = Board(board.state)
+                b.move(start_COL, self.side)
+                score = -NegaMax(b).bestscore
+                
+                if score > bestscore:
+                    bestscore = score
+                
+        return bestscore, action        
                 
                 
         
@@ -173,6 +184,7 @@ class NegaMax(Player):
 
                 self.cache[board_hash] = (min_value, action)
         return min_value, action
+    
 
     def _max(self, board: Board) -> (float, int):
         """
