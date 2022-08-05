@@ -102,8 +102,7 @@ class NegaMax(Player):
 
     def number_of_moves(self) -> int:
         return BOARD_SIZE - num_empty()
-    
-    def switch_side(side: int) -> int
+   
 
     
     def _negamax(self, board: Board) -> (float, int):
@@ -159,6 +158,9 @@ class NegaMax(Player):
                     
                 b = Board(board.state)
                 b.move(index, self.side)
+                side = other.side()
+                
+                
                 score, _ = NegaMax(b)
                 score, _ = -score, _
                 
