@@ -23,7 +23,7 @@ class NegaMaxAgent(Player):
     BOARD_COL = 7  # type: int
     BOARD_SIZE = BOARD_ROW * BOARD_COL
     
-    def __init__(self, max_depth = 4):
+    def __init__(self, max_depth = 6):
         """
         Getting ready for playing tic tac toe.
         """
@@ -71,10 +71,14 @@ class NegaMaxAgent(Player):
         board_hash = board.hash_value()
         if board_hash in self.cache:
             return self.cache[board_hash]
+        
+        number_of_moves = board.number_of_moves()
+
         if depth == self.max_depth:
             score = (self.BOARD_SIZE + 1 - number_of_moves)/2
-            self.cache[board_hash] = score
-            return None, score
+            self.cache[board_hash] = score, -1
+            return score, -1
+       
         
         #
         # Init the min value as well as action. Min value is set to DRAW as this value will pass through in case
@@ -83,7 +87,6 @@ class NegaMaxAgent(Player):
         bestscore = self.DRAW_VALUE
         action = -1
         
-        number_of_moves = board.number_of_moves()
         if number_of_moves == self.BOARD_SIZE:
             bestscore = self.DRAW_VALUE
             action = -1
@@ -91,7 +94,7 @@ class NegaMaxAgent(Player):
         
         for start_COL in range(self.BOARD_COL):
             if board.can_play(start_COL) & board.is_winning_move(start_COL, self.side):
-                bestscore = (self.BOARD_SIZE + 1 - number_of_moves)/2
+                bestscore = (self.BOARD_SIZE + 1 - number_of_moves)/2.0
                 if board.state[start_COL + 7 * 5] == EMPTY:
                     index = start_COL + 7 * 5
                 elif board.state[start_COL + 7 * 4] == EMPTY:
@@ -111,6 +114,7 @@ class NegaMaxAgent(Player):
         bestscore = -self.BOARD_SIZE
         
         for start_COL in range(self.BOARD_COL):
+            
             if board.can_play(start_COL):
                 if board.state[start_COL + 7 * 5] == EMPTY:
                     index = start_COL + 7 * 5
@@ -127,7 +131,7 @@ class NegaMaxAgent(Player):
                     
                 b = Board(board.state)
                 b.move(index, self.side)
-                self.side = board.other_side(self.side)
+                b.side = board.other_side(self.side)
                 
                 
                 score, _ = self._negamax(b, depth + 1)
