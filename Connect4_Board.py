@@ -78,7 +78,7 @@ class Board:
                       37:[(0, 1)],
                       38:[(0, 1)]}
 
-    def hash_value(self) -> str:
+    def hash_value(self) -> int:
         """
         Encode the current state of the game (board positions) as an integer. Will be used for caching evaluations
         :return: A collision free hash value representing the current board state
@@ -187,6 +187,51 @@ class Board:
                 else:
                     index = index - 1
 """
+    def can_play(self, pos: int) -> (bool):
+        """
+        """
+        if self.state[pos + 7 * 5] != EMPTY:
+            if self.state[pos + 7 * 4] != EMPTY:
+                if self.state[pos + 7 * 3] != EMPTY:
+                    if self.state[pos + 7 * 2] != EMPTY:
+                        if self.state[pos + 7 * 1] != EMPTY:
+                            if self.state[pos] != EMPTY:
+                                return False
+        return True
+    
+    
+    def is_winning_move(self, position: int, side: int) -> (bool):
+        """
+        
+        """
+        if self.can_play(position) != True:
+            return False
+        else:
+            if self.state[position + 7 * 5] == EMPTY:
+                position = position + 7 * 5
+            elif self.state[position + 7 * 4] == EMPTY:
+                position = position + 7 * 4
+            elif self.state[position + 7 * 3] == EMPTY:
+                position = position + 7 * 3
+            elif self.state[position + 7 * 2] == EMPTY:
+                position = position + 7 * 2
+            elif self.state[position + 7 * 1] == EMPTY:
+                position = position + 7 * 1
+            else:
+                position = position
+            
+            self.state[position] = side
+            if self.check_win():
+                self.state[position] = EMPTY
+                return True
+            else:
+                self.state[position] = EMPTY
+        return False
+        
+    
+    def number_of_moves(self) -> int:
+        return BOARD_SIZE - self.num_empty()
+
     def is_legal(self, pos: int) -> bool:
         """
         Tests whether a board position can be played, i.e. is currently empty
