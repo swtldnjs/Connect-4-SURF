@@ -5,6 +5,12 @@
 from connect4.Connect4_Board import Board, EMPTY, GameResult
 from connect4.Player import Player
 
+EMPTY = 0  # type: int
+NAUGHT = 1  # type: int
+CROSS = 2  # type: int
+
+
+
 
 class NegaMaxAgent(Player):
     """
@@ -23,7 +29,7 @@ class NegaMaxAgent(Player):
     BOARD_COL = 7  # type: int
     BOARD_SIZE = BOARD_ROW * BOARD_COL
     
-    def __init__(self, max_depth = 6):
+    def __init__(self, max_depth = 4):
         """
         Getting ready for playing tic tac toe.
         """
@@ -52,11 +58,13 @@ class NegaMaxAgent(Player):
         :return:
         """
         pass
+    
+    
       
    
 
     
-    def _negamax(self, board: Board, depth = 0) -> (float, int):
+    def _negamax(self, board: Board, depth = 0, temp = 0) -> (float, int):
         """
         Evaluate the board position `board` from the Minimizing player's point of view.
         :param board: The board position to evaluate
@@ -68,15 +76,18 @@ class NegaMaxAgent(Player):
         # First we check if we have seen this board position before, and if yes just return the cached value
         #
         
+        if depth == 0:
+            temp = self.side
+        """
         board_hash = board.hash_value()
         if board_hash in self.cache:
             return self.cache[board_hash]
-        
+        """
         number_of_moves = board.number_of_moves()
 
         if depth == self.max_depth:
             score = (self.BOARD_SIZE + 1 - number_of_moves)/2
-            self.cache[board_hash] = score, -1
+            "self.cache[board_hash] = score, -1"
             return score, -1
        
         
@@ -93,7 +104,7 @@ class NegaMaxAgent(Player):
             return bestscore, action
         
         for start_COL in range(self.BOARD_COL):
-            if board.can_play(start_COL) & board.is_winning_move(start_COL, self.side):
+            if board.can_play(start_COL) & board.is_winning_move(start_COL, temp):
                 bestscore = (self.BOARD_SIZE + 1 - number_of_moves)/2.0
                 if board.state[start_COL + 7 * 5] == EMPTY:
                     index = start_COL + 7 * 5
@@ -109,12 +120,12 @@ class NegaMaxAgent(Player):
                     index = start_COL
                 
                 action = index
-                return bestscore, action
+                return bestscore, action 
             
         bestscore = -self.BOARD_SIZE
         
         for start_COL in range(self.BOARD_COL):
-            
+            index = -1
             if board.can_play(start_COL):
                 if board.state[start_COL + 7 * 5] == EMPTY:
                     index = start_COL + 7 * 5
@@ -130,16 +141,32 @@ class NegaMaxAgent(Player):
                     index = start_COL
                     
                 b = Board(board.state)
+                b.state[index] = temp
+                """                
+                if temp == NAUGHT:
+                    temp = CROSS
+                else:
+                    temp = NAUGHT
+                """
+                """
                 b.move(index, self.side)
+                
+                if b.side = self.side:
+                    
                 b.side = board.other_side(self.side)
+                """
                 
-                
-                score, _ = self._negamax(b, depth + 1)
+                score, _ = self._negamax(b, depth + 1, board.other_side(temp))
                 score = -score
                 
                 if score > bestscore:
                     bestscore = score
                     action = index
+                
+                if score == bestscore:
+                    if (index % self.BOARD_COL == 3):
+                        bestscore = score
+                        action = index
 
                 
         return bestscore, action        
@@ -155,4 +182,5 @@ class NegaMaxAgent(Player):
         """
         score, action = self._negamax(board)
         _, res, finished = board.move(action, self.side)
+        print(score, "and", action)
         return res, finished
