@@ -219,7 +219,7 @@ class Board:
                 position = position + 7 * 1
             else:
                 position = position
-            
+                            
             self.state[position] = side
             if self.check_win():
                 self.state[position] = EMPTY

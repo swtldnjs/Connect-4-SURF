@@ -3,7 +3,7 @@
 #
 from abc import ABC, abstractmethod
 
-from connect4.Board import Board, GameResult
+from connect4.Connect4_Board import Board, GameResult
 
 
 class Player(ABC):

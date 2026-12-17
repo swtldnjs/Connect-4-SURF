@@ -12,7 +12,7 @@ CROSS = 2  # type: int
 
 
 
-class NegaMaxAgent(Player):
+class NegaMaxAgentMiddle(Player):
     """
     A computer player implementing the Min Max algorithm.
     This player behaves deterministically. That is, for a given board position the player will always make the same
@@ -29,7 +29,7 @@ class NegaMaxAgent(Player):
     BOARD_COL = 7  # type: int
     BOARD_SIZE = BOARD_ROW * BOARD_COL
     
-    def __init__(self, max_depth = 4):
+    def __init__(self, max_depth = 6):
         """
         Getting ready for playing tic tac toe.
         """

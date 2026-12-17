@@ -2,7 +2,7 @@
 # Copyright 2018 Carsten Friedrich (Carsten.Friedrich@gmail.com). All rights reserved
 #
 
-from connect4.Board import Board, GameResult
+from connect4.Connect4_Board import Board, GameResult
 from connect4.Player import Player
 
 
