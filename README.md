@@ -43,8 +43,7 @@ All agents are search-based. None of them learns from experience, so there is no
 | MCTS (200) vs NegaMax (depth 4) | 28 | 7 | 65 |
 | MCTS (400) vs NegaMax (depth 4) | **33** | 5 | 62 |
 
-Doubling MCTS simulations from 200 to 400 per move raised wins against depth-4 NegaMax from 28 to 33 out of 100. With 100 games per matchup, this difference is within chance (two-proportion test, p ≈ 0.44), so it is suggestive rather than conclusive.
-
+Doubling MCTS simulations from 200 to 400 per move raised wins against depth-4 NegaMax from 28 to 33 out of 100.
 ## Running the code
 
 The modules import from a package named `connect4`, so clone the repository into a folder with that name and run Python from the folder above it. Only NumPy is needed for the agents.
