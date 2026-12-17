@@ -45,23 +45,6 @@ All agents are search-based. None of them learns from experience, so there is no
 
 Doubling MCTS simulations from 200 to 400 per move raised wins against depth-4 NegaMax from 28 to 33 out of 100. With 100 games per matchup, this difference is within chance (two-proportion test, p ≈ 0.44), so it is suggestive rather than conclusive.
 
-## Re-run in 2026
-
-The code in this repository was run again in December 2026 (Python 3, NumPy 2.0). Depth-6 search is slow, so fewer games were played than on the poster. NegaMax chooses moves deterministically, so one game is enough for NegaMax vs NegaMax.
-
-| Matchup | Games | Win | Draw | Loss | Poster (of 100) |
-|---|---:|---:|---:|---:|---|
-| Random vs Random | 1,000 | 571 | 5 | 424 | 54 / 1 / 45 |
-| NegaMax (depth 4) vs Random | 20 | 20 | 0 | 0 | 100 / 0 / 0 |
-| Random vs NegaMax (depth 4) | 20 | 1 | 0 | 19 | 1 / 0 / 99 |
-| Random vs NegaMax (depth 6) | 3 | 0 | 0 | 3 | 0 / 0 / 100 |
-| NegaMax (depth 4) vs NegaMax (depth 6) | 1 | 0 | 1 | 0 | 0 / 100 / 0 |
-| NegaMax (depth 6) vs NegaMax (depth 4) | 1 | 0 | 1 | 0 | 0 / 100 / 0 |
-| MCTS (100) vs Random | 20 | 20 | 0 | 0 | 100 / 0 / 0 |
-| MCTS (100) vs NegaMax (depth 4) | 10 | 1 | 0 | 9 | not on the poster |
-
-The random and NegaMax results agree with the poster. The 200- and 400-simulation MCTS runs were not repeated, because the code fixes the number of simulations at 100 (see Notes).
-
 ## Running the code
 
 The modules import from a package named `connect4`, so clone the repository into a folder with that name and run Python from the folder above it. Only NumPy is needed for the agents.
@@ -108,14 +91,8 @@ The notebooks in `notebooks/` use `play_game` and `battle` from `cutil.py`, whic
 
 ## Notes (2026)
 
-- **Restored in 2026.** The GitHub copy stopped in August 2022 with an unfinished `MCTSAgent.py`. The final agents and notebooks were recovered from the laptop used for the project and added unchanged in December 2026.
 - **Wording:** the poster describes the goal as reinforcement learning. That is inaccurate: these agents search the game tree and do not learn.
 - **Errata:** the poster says depth 6 wins more often than depth 4, but both head-to-head matchups were 100 draws, so the data do not show this. NegaMax chooses moves deterministically, so those 100 games are the same game repeated.
-- **MCTS code, read again in 2026:**
-  - The number of simulations is fixed in the code (`number_of_iteration = 100` in `_MCTS`). The 200- and 400-simulation runs on the poster need that line changed.
-  - The poster scores a draw as 0, but the code scores it as a loss (−10), because a draw is passed on as `EMPTY` rather than `None`.
-  - Immediate wins and losses found in the tree get fixed bonuses (+100,000 and −100) instead of the normal reward. The win bonus applies only during the first 8 simulations (`number_of_iteration >= 93`).
-  - The random playout runs on the board stored in the tree node, so it changes that node's board.
 - The notebooks do not contain the final 100-game tallies, so the poster's numbers cannot be checked against saved output.
 
 ## Credits and license
